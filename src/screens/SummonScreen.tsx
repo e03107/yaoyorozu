@@ -7,9 +7,9 @@ export default function SummonScreen() {
     const navigate = useNavigate();
     const { session, sessionId, setCharacter, setLocalTraits } = useSession();
 
-    // Guard: if no character, go back to title
+    // Guard: if no session, go back to title
     useEffect(() => {
-        if (!session.character) {
+        if (!sessionId) {
             navigate('/', { replace: true });
             return;
         }
@@ -17,11 +17,13 @@ export default function SummonScreen() {
         const timer = setTimeout(async () => {
             if (sessionId) {
                 try {
-                    const resp = await fetch(`/api/session/summon/${sessionId}`, { method: 'POST' });
+                    const resp = await fetch(`/api/session/${sessionId}/summon`, { method: 'POST' });
                     const data = await resp.json();
-                    if (data.character) {
-                        setCharacter(data.character);
-                        setLocalTraits(data.localTraits);
+                    const character = data.character || data;
+                    const localTraits = data.local_traits || data.localTraits || null;
+                    if (character?.name) {
+                        setCharacter(character);
+                        if (localTraits) setLocalTraits(localTraits);
                         navigate('/character');
                     } else {
                         // If API call was successful but no character was returned,
