@@ -54,6 +54,7 @@ export default function RoundScreen({ roundNumber }: Props) {
     const [userAction, setUserAction] = useState('');
     const [loading, setLoading] = useState(false);
     const [judgeResult, setLocalJudgeResult] = useState<JudgeResult | null>(null);
+    const [showCharacterInfo, setShowCharacterInfo] = useState(false);
 
     const events = eventsData.filter((e) => e.round_level === roundNumber);
     const event = useMemo(
@@ -129,8 +130,48 @@ export default function RoundScreen({ roundNumber }: Props) {
                 </span>
                 <div className="round-character-mini">
                     <span className="char-name-mini">{session.character.name}</span>
+                    <button
+                        type="button"
+                        className="char-info-toggle"
+                        onClick={() => setShowCharacterInfo((v) => !v)}
+                    >
+                        {showCharacterInfo ? '閉じる' : 'キャラ情報'}
+                    </button>
                 </div>
             </div>
+
+            {showCharacterInfo && (
+                <section className="round-character-panel" aria-label="キャラクター情報">
+                    <div className="round-character-panel-head">
+                        <h3>{session.character.name}</h3>
+                    </div>
+                    {session.character.imageUrl && (
+                        <div className="round-character-panel-image">
+                            <img src={session.character.imageUrl} alt={session.character.name} />
+                        </div>
+                    )}
+                    <p className="round-character-panel-persona">{session.character.persona}</p>
+                    <div className="round-character-panel-cols">
+                        <div>
+                            <h4>強み</h4>
+                            <ul>
+                                {session.character.strengths.map((s) => (
+                                    <li key={s}>{s}</li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>禁忌</h4>
+                            <ul>
+                                {session.character.taboo.map((t) => (
+                                    <li key={t}>{t}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                    <blockquote className="round-character-panel-lore">「{session.character.lore}」</blockquote>
+                </section>
+            )}
 
             {event && (
                 <div className="event-card">
@@ -169,7 +210,7 @@ export default function RoundScreen({ roundNumber }: Props) {
                             onClick={handleJudge}
                             disabled={!userAction.trim() || loading || !!judgeResult}
                         >
-                            {loading ? '判定中...' : '判定を受ける'}
+                            {loading ? '審議中...' : '判定を受ける'}
                         </button>
                     </div>
                 </div>
