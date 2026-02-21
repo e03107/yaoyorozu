@@ -61,6 +61,39 @@
     color: var(--accent-light);
 }
 
+.card-image-container {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: var(--bg-deep);
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.character-portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.character-portrait:hover {
+    transform: scale(1.05);
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    background: linear-gradient(135deg, #111827 0%, #1e1b4b 100%);
+}
+
 .card-body {
     padding: 1.2rem 1.5rem;
     display: flex;

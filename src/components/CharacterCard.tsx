@@ -19,6 +19,16 @@ export default function CharacterCard({ character }: Props) {
                 </div>
             </div>
 
+            <div className="card-image-container">
+                {character.imageUrl ? (
+                    <img src={character.imageUrl} alt={character.name} className="character-portrait" />
+                ) : (
+                    <div className="image-placeholder">
+                        <span>No Image</span>
+                    </div>
+                )}
+            </div>
+
             <div className="card-body">
                 <section className="card-section">
                     <h4>✨ 人格・振る舞い</h4>

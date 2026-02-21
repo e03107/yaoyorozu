@@ -5,6 +5,7 @@ export interface CharacterCard {
   strengths: string[];
   taboo: string[];
   lore: string;
+  imageUrl?: string;
 }
 
 export type Verdict = 'great_success' | 'success' | 'partial' | 'fail';

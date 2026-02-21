@@ -5,8 +5,9 @@ export const MOCK_CHARACTER: CharacterCard = {
     tags: ['霧', '山岳', '静寂'],
     persona: '寡黙だが深い知恵を持つ山の守り神。霧の中から現れ、迷える者を導く。',
     strengths: ['霧による視界操作', '山の動植物との対話', '記憶の読み取り'],
-    taboo: ['direct sunlight', 'loud noise', 'modern machinery'],
+    taboo: ['直射日光', '騒音', '近代的な機械'],
     lore: '霧よ、晴れよ。我が名において、道を示せ。',
+    imageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop', // Placeholder mystical image
 };
 
 export const MOCK_LOCAL_TRAITS =
