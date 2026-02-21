@@ -1,0 +1,89 @@
+/* TitleScreen.css */
+.title-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.title-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(30, 80, 200, 0.15) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0c14 0%, #0d1220 100%);
+    pointer-events: none;
+}
+
+.title-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.title-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    background: linear-gradient(135deg, #c4b5fd, #fbbf24, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 24px rgba(167, 139, 250, 0.6));
+    animation: logo-pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes logo-pulse {
+    from {
+        filter: drop-shadow(0 0 16px rgba(167, 139, 250, 0.4));
+    }
+
+    to {
+        filter: drop-shadow(0 0 36px rgba(167, 139, 250, 0.9));
+    }
+}
+
+.title-sub {
+    font-family: 'Noto Serif JP', serif;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5rem;
+}
+
+.title-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    backdrop-filter: blur(8px);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+#start-btn {
+    margin-top: 0.5rem;
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+}

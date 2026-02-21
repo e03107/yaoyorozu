@@ -1,0 +1,115 @@
+/* CharacterCard.css */
+.character-card {
+    width: 100%;
+    max-width: 520px;
+    background: linear-gradient(145deg, #1a1e32, #151828);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 40px rgba(124, 58, 237, 0.15), 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.card-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+    animation: card-glow-pulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes card-glow-pulse {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.card-header {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(124, 58, 237, 0.08);
+}
+
+.card-name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.05em;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.tag {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.65rem;
+    background: rgba(167, 139, 250, 0.15);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 999px;
+    color: var(--accent-light);
+}
+
+.card-body {
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.card-section h4 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.08em;
+}
+
+.card-section p,
+.card-section li {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+.card-section ul {
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.taboo-section h4 {
+    color: var(--fail);
+}
+
+.taboo-list li {
+    color: rgba(248, 113, 113, 0.85);
+}
+
+.card-footer {
+    padding: 1rem 1.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.card-lore {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.95rem;
+    color: var(--accent-light);
+    font-style: italic;
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+    margin: 0;
+    line-height: 1.8;
+}

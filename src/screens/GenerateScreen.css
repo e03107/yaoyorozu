@@ -1,0 +1,61 @@
+/* GenerateScreen.css */
+.generate-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    gap: 2rem;
+    background: linear-gradient(180deg, #0a0c14 0%, #0d1220 100%);
+}
+
+.generate-header {
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+}
+
+.generate-header h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.5rem;
+    color: var(--accent-light);
+    margin-bottom: 1rem;
+}
+
+.progress-bar-wrap {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--gold));
+    border-radius: 999px;
+    transition: width 0.15s ease;
+}
+
+.progress-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.generate-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.btn-summon {
+    font-size: 1.15rem;
+    padding: 0.9rem 2.5rem;
+    min-width: 200px;
+}
+
+.skip-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}

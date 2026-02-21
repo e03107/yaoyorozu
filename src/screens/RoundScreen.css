@@ -1,0 +1,129 @@
+/* RoundScreen.css */
+.round-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    gap: 1.5rem;
+    max-width: 640px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.round-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.round-badge {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.35rem 1rem;
+    border: 1.5px solid;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+}
+
+.round-character-mini {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.char-name-mini {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.85rem;
+    color: var(--accent-light);
+}
+
+.event-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+.event-card h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+}
+
+.event-card p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+}
+
+.event-image-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+    color: var(--text-muted);
+}
+
+.placeholder-icon {
+    font-size: 2rem;
+    opacity: 0.5;
+}
+
+.placeholder-text {
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+}
+
+.answer-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.answer-section label {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.95rem;
+    color: var(--accent-light);
+}
+
+#user-answer {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    min-height: 120px;
+}
+
+#judge-btn {
+    align-self: flex-end;
+}
+
+.btn-next {
+    align-self: center;
+    min-width: 220px;
+}

@@ -1,0 +1,54 @@
+/* CharacterScreen.css */
+.character-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 1.5rem;
+    gap: 1.5rem;
+    background: linear-gradient(180deg, #0a0c14 0%, #0d1220 100%);
+}
+
+.character-header {
+    text-align: center;
+}
+
+.character-header h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.4rem;
+    color: var(--accent-light);
+    margin-bottom: 0.3rem;
+}
+
+.character-place {
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+}
+
+.local-traits-box {
+    max-width: 560px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+}
+
+.local-traits-box h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.local-traits-box p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+.btn-adventure {
+    min-width: 220px;
+    font-size: 1.15rem;
+}

@@ -1,0 +1,141 @@
+/* JudgePanel.css */
+.judge-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.judge-majority {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.4rem;
+    border: 2px solid;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.majority-icon {
+    font-size: 2rem;
+}
+
+.majority-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.1rem;
+}
+
+.majority-verdict {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.judges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.judge-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.judge-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+}
+
+.judge-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.judge-name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.judge-focus {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.judge-verdict-badge {
+    margin-left: auto;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.judge-scores {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.score-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+}
+
+.score-label {
+    min-width: 64px;
+    color: var(--text-muted);
+}
+
+.score-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.score-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+
+.score-val {
+    min-width: 28px;
+    color: var(--accent-light);
+    font-weight: 600;
+    font-size: 0.78rem;
+}
+
+.score-total-row {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.score-total-val {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.judge-comment {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 0.6rem;
+}
