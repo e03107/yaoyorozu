@@ -32,6 +32,7 @@ export interface RoundResult {
   roundNumber: number;
   eventId: string;
   eventText: string;
+  eventImageUrl?: string;
   userAnswer: string;
   judgeResult: JudgeResult;
 }

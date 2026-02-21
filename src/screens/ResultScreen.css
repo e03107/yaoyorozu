@@ -107,6 +107,66 @@
     white-space: nowrap;
 }
 
+.result-round-gallery {
+    width: 100%;
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+}
+
+.result-round-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.5rem;
+}
+
+.result-round-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #0c1020;
+}
+
+.result-round-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.result-round-thumb-empty {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.result-round-badge {
+    position: absolute;
+    right: 0.4rem;
+    bottom: 0.4rem;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.45rem;
+    border-radius: 999px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.result-round-caption {
+    margin: 0.45rem 0 0.1rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
 .result-lore {
     max-width: 480px;
     width: 100%;
@@ -127,4 +187,11 @@
 
 .btn-replay {
     min-width: 220px;
+}
+
+@media (max-width: 900px) {
+    .result-round-gallery {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+    }
 }
