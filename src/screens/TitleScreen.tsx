@@ -12,13 +12,33 @@ export default function TitleScreen() {
 
     const handleStart = async () => {
         setLoading(true);
-        resetSession();
-        // Phase 0: mock session id
-        await new Promise((r) => setTimeout(r, 300));
-        setPlaceName(session.placeName);
-        setLocalInfo(session.localInfo);
-        setSessionId(`mock-${Date.now()}`);
-        navigate('/generate');
+        resetSession(); // Reset session before starting a new one
+
+        if (!session.placeName || !session.localInfo) {
+            setLoading(false); // Ensure loading is reset if validation fails
+            return;
+        }
+
+        try {
+            const resp = await fetch('/api/session/start', { // Changed to relative path
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ placeName: session.placeName, localInfo: session.localInfo }),
+            });
+
+            const data = await resp.json();
+            if (data.sessionId) {
+                setSessionId(data.sessionId);
+                navigate('/generate');
+            } else {
+                alert('セッションの開始に失敗しました。');
+                setLoading(false); // Reset loading on error
+            }
+        } catch (err) {
+            console.error(err);
+            alert('サーバーに接続できません。');
+            setLoading(false); // Reset loading on error
+        }
     };
 
     return (

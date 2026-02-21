@@ -3,6 +3,7 @@ import type { CharacterCard, RoundResult, SessionState } from '../types';
 
 interface SessionContextType {
     session: SessionState;
+    sessionId: string | null;
     setPlaceName: (name: string) => void;
     setLocalInfo: (info: string) => void;
     setSessionId: (id: string) => void;
@@ -54,6 +55,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         <SessionContext.Provider
             value={{
                 session,
+                sessionId: session.sessionId,
                 setPlaceName,
                 setLocalInfo,
                 setSessionId,

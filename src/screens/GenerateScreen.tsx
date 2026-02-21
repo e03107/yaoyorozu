@@ -9,27 +9,37 @@ const MOCK_DURATION_MS = 4000;
 
 export default function GenerateScreen() {
     const navigate = useNavigate();
-    const { setCharacter, setLocalTraits } = useSession();
+    const { sessionId, setCharacter, setLocalTraits } = useSession();
     const [progress, setProgress] = useState(0);
     const [done, setDone] = useState(false);
     const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
     useEffect(() => {
-        const start = Date.now();
-        timerRef.current = setInterval(() => {
-            const elapsed = Date.now() - start;
-            const p = Math.min(100, Math.floor((elapsed / MOCK_DURATION_MS) * 100));
-            setProgress(p);
-            if (p >= 100) {
-                if (timerRef.current) clearInterval(timerRef.current);
-                // Simulate data ready
-                setCharacter(MOCK_CHARACTER);
-                setLocalTraits(MOCK_LOCAL_TRAITS);
-                setDone(true);
+        if (!sessionId || done) return;
+
+        const poll = setInterval(async () => {
+            try {
+                const resp = await fetch(`/api/session/status/${sessionId}`);
+                const data = await resp.json();
+
+                if (data.progress !== undefined) {
+                    setProgress(data.progress);
+                }
+
+                if (data.status === 'ready') {
+                    // Simulate data ready (replace with actual data from API if available)
+                    setCharacter(MOCK_CHARACTER);
+                    setLocalTraits(MOCK_LOCAL_TRAITS);
+                    setDone(true);
+                    clearInterval(poll);
+                }
+            } catch (err) {
+                console.error('Polling error:', err);
             }
-        }, 100);
-        return () => { if (timerRef.current) clearInterval(timerRef.current); };
-    }, [setCharacter, setLocalTraits]);
+        }, 1000);
+
+        return () => clearInterval(poll);
+    }, [sessionId, done, setCharacter, setLocalTraits]); // Added setCharacter, setLocalTraits to dependencies
 
     const handleSummon = () => navigate('/summon');
 
