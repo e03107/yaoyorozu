@@ -36,6 +36,29 @@ export default function ResultScreen() {
                 )}
             </div>
 
+            <div className="result-round-gallery">
+                {results.map((r, i) => {
+                    if (!r) return null;
+                    const v = r.judgeResult.majority_verdict;
+                    const { label, color, icon } = VERDICT_LABELS[v];
+                    return (
+                        <div key={`img-${i}`} className="result-round-card">
+                            <div className="result-round-thumb">
+                                {r.eventImageUrl ? (
+                                    <img src={r.eventImageUrl} alt={`Round ${i + 1}`} />
+                                ) : (
+                                    <div className="result-round-thumb-empty">No Image</div>
+                                )}
+                                <span className="result-round-badge" style={{ background: color }}>
+                                    {icon} {label}
+                                </span>
+                            </div>
+                            <p className="result-round-caption">Round {i + 1}</p>
+                        </div>
+                    );
+                })}
+            </div>
+
             <div className="result-summary">
                 <div className="result-score">
                     <span className="score-num">{successCount}</span>
@@ -57,29 +80,6 @@ export default function ResultScreen() {
                             <span className="round-result-verdict" style={{ color }}>
                                 {icon} {label}
                             </span>
-                        </div>
-                    );
-                })}
-            </div>
-
-            <div className="result-round-gallery">
-                {results.map((r, i) => {
-                    if (!r) return null;
-                    const v = r.judgeResult.majority_verdict;
-                    const { label, color, icon } = VERDICT_LABELS[v];
-                    return (
-                        <div key={`img-${i}`} className="result-round-card">
-                            <div className="result-round-thumb">
-                                {r.eventImageUrl ? (
-                                    <img src={r.eventImageUrl} alt={`Round ${i + 1}`} />
-                                ) : (
-                                    <div className="result-round-thumb-empty">No Image</div>
-                                )}
-                                <span className="result-round-badge" style={{ background: color }}>
-                                    {icon} {label}
-                                </span>
-                            </div>
-                            <p className="result-round-caption">Round {i + 1}: {r.eventId}</p>
                         </div>
                     );
                 })}
