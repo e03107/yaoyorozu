@@ -31,9 +31,37 @@ export default function ResultScreen() {
         <div className="result-screen">
             <div className="result-header">
                 <h2>探索終了</h2>
+                {session.character?.imageUrl && (
+                    <div className="result-character-image">
+                        <img src={session.character.imageUrl} alt={session.character.name} />
+                    </div>
+                )}
                 {session.character && (
                     <p className="result-char-name">― {session.character.name} の旅 ―</p>
                 )}
+            </div>
+
+            <div className="result-round-gallery">
+                {results.map((r, i) => {
+                    if (!r) return null;
+                    const v = r.judgeResult.majority_verdict;
+                    const { label, color, icon } = VERDICT_LABELS[v];
+                    return (
+                        <div key={`img-${i}`} className="result-round-card">
+                            <div className="result-round-thumb">
+                                {r.eventImageUrl ? (
+                                    <img src={r.eventImageUrl} alt={`Round ${i + 1}`} />
+                                ) : (
+                                    <div className="result-round-thumb-empty">No Image</div>
+                                )}
+                                <span className="result-round-badge" style={{ background: color }}>
+                                    {icon} {label}
+                                </span>
+                            </div>
+                            <p className="result-round-caption">Round {i + 1}</p>
+                        </div>
+                    );
+                })}
             </div>
 
             <div className="result-summary">
@@ -53,7 +81,7 @@ export default function ResultScreen() {
                     return (
                         <div key={i} className="round-result-row">
                             <span className="round-result-num">Round {i + 1}</span>
-                            <span className="round-result-event">{r.eventId.replace(/_/g, '–')}</span>
+                            <span className="round-result-event">{r.eventTitle || r.eventId.replace(/_/g, '–')}</span>
                             <span className="round-result-verdict" style={{ color }}>
                                 {icon} {label}
                             </span>

@@ -43,6 +43,31 @@ export default defineConfig([
 ])
 ```
 
+## Security Notes (Hackathon)
+
+- Keep keys only in `server/.env` and never commit this file.
+- Copy `server/.env.example` and set:
+  - `GEMINI_API_KEY`
+  - `GOOGLE_PLACES_API_KEY`
+  - `CORS_ORIGINS`
+  - `INTERNAL_API_KEY` (recommended for deployed demos)
+- Backend supports request guards:
+  - CORS allowlist
+  - Optional shared-key auth via `x-api-key` or `Authorization: Bearer ...`
+  - JSON body size limit
+  - In-memory rate limit
+
+### History Cleanup for Leaked Keys
+
+This repo had a historical commit containing `server/.env`. Rotate keys and clean git history before public release.
+
+If `git-filter-repo` is installed:
+
+```bash
+git filter-repo --path server/.env --invert-paths
+git push --force-with-lease origin main
+```
+
 You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
 ```js

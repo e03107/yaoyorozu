@@ -50,10 +50,11 @@ const ROUND_LABELS: Record<number, { title: string; difficulty: string; color: s
 
 export default function RoundScreen({ roundNumber }: Props) {
     const navigate = useNavigate();
-    const { session, setRoundResult } = useSession();
-    const [userAnswer, setUserAnswer] = useState('');
-    const [judgeResult, setJudgeResult] = useState<JudgeResult | null>(null);
-    const [judging, setJudging] = useState(false);
+    const { sessionId, session, setRoundResult } = useSession();
+    const [userAction, setUserAction] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [judgeResult, setLocalJudgeResult] = useState<JudgeResult | null>(null);
+    const [showCharacterInfo, setShowCharacterInfo] = useState(false);
 
     const events = eventsData.filter((e) => e.round_level === roundNumber);
     const event = useMemo(
@@ -70,19 +71,48 @@ export default function RoundScreen({ roundNumber }: Props) {
     const label = ROUND_LABELS[roundNumber];
 
     const handleJudge = async () => {
-        if (!userAnswer.trim() || !event) return;
-        setJudging(true);
-        await new Promise((r) => setTimeout(r, 1200));
-        const result = makeMockJudgeResult(userAnswer);
-        setJudgeResult(result);
-        setRoundResult(roundNumber, {
-            roundNumber,
-            eventId: event.id,
-            eventText: event.text,
-            userAnswer,
-            judgeResult: result,
-        });
-        setJudging(false);
+        if (!userAction.trim() || !event) return;
+        setLoading(true);
+
+        try {
+            const resp = await fetch(`/api/session/${sessionId}/round/${roundNumber}/judge`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    event_id: event.id,
+                    event_text: event.text,
+                    user_answer: userAction,
+                    place_name: session.placeName,
+                    local_traits: session.localTraits,
+                    local_info: session.localInfo,
+                    character: session.character,
+                    // Backward compatibility payload
+                    event,
+                    userAction
+                }),
+            });
+            const payload = await resp.json();
+            const data: JudgeResult = payload.judge_result || payload;
+            if (data?.judges) {
+                setLocalJudgeResult(data);
+                setRoundResult(roundNumber, {
+                    roundNumber,
+                    eventId: event.id,
+                    eventTitle: event.title,
+                    eventText: event.text,
+                    eventImageUrl: event.imageUrl,
+                    userAnswer: userAction,
+                    judgeResult: data,
+                });
+            } else {
+                throw new Error('Invalid judge result received');
+            }
+        } catch (err) {
+            console.error('Judging error:', err);
+            alert('判定に失敗しました。');
+        } finally {
+            setLoading(false);
+        }
     };
 
     const handleNext = () => {
@@ -101,15 +131,65 @@ export default function RoundScreen({ roundNumber }: Props) {
                 </span>
                 <div className="round-character-mini">
                     <span className="char-name-mini">{session.character.name}</span>
+                    <button
+                        type="button"
+                        className="char-info-toggle"
+                        onClick={() => setShowCharacterInfo((v) => !v)}
+                    >
+                        {showCharacterInfo ? '閉じる' : 'キャラ情報'}
+                    </button>
                 </div>
             </div>
+
+            {showCharacterInfo && (
+                <section className="round-character-panel" aria-label="キャラクター情報">
+                    <div className="round-character-panel-head">
+                        <h3>{session.character.name}</h3>
+                    </div>
+                    {session.character.imageUrl && (
+                        <div className="round-character-panel-image">
+                            <img src={session.character.imageUrl} alt={session.character.name} />
+                        </div>
+                    )}
+                    <p className="round-character-panel-persona">{session.character.persona}</p>
+                    <div className="round-character-panel-cols">
+                        <div>
+                            <h4>強み</h4>
+                            <ul>
+                                {session.character.strengths.map((s) => (
+                                    <li key={s}>{s}</li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>禁忌</h4>
+                            <ul>
+                                {session.character.taboo.map((t) => (
+                                    <li key={t}>{t}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                    <blockquote className="round-character-panel-lore">「{session.character.lore}」</blockquote>
+                </section>
+            )}
 
             {event && (
                 <div className="event-card">
                     <h3>📜 {event.title}</h3>
                     <div className="event-image-placeholder">
-                        <span className="placeholder-icon">🖼️</span>
-                        <span className="placeholder-text">シチュエーション画像</span>
+                        {event.imageUrl ? (
+                            <img
+                                src={event.imageUrl}
+                                alt={event.title}
+                                style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px' }}
+                            />
+                        ) : (
+                            <>
+                                <span className="placeholder-icon">🖼️</span>
+                                <span className="placeholder-text">シチュエーション画像</span>
+                            </>
+                        )}
                     </div>
                     <p>{event.text}</p>
                 </div>
@@ -119,21 +199,21 @@ export default function RoundScreen({ roundNumber }: Props) {
                 <div className="answer-section">
                     <label htmlFor="user-answer">あなたの答えを語れ</label>
                     <textarea
-                        id="user-answer"
-                        rows={5}
-                        placeholder={`${session.character.name} として、この状況にどう立ち向かうか…`}
-                        value={userAnswer}
-                        onChange={(e) => setUserAnswer(e.target.value)}
-                        disabled={judging}
+                        className="answer-input"
+                        placeholder="ここにあなたの行動を入力..."
+                        value={userAction}
+                        onChange={(e) => setUserAction(e.target.value)}
+                        disabled={loading || !!judgeResult}
                     />
-                    <button
-                        id="judge-btn"
-                        className="btn-primary"
-                        onClick={handleJudge}
-                        disabled={!userAnswer.trim() || judging}
-                    >
-                        {judging ? '⚖️ 審判中…' : '⚖️ 判定を受ける'}
-                    </button>
+                    <div className="answer-footer">
+                        <button
+                            className="judge-button"
+                            onClick={handleJudge}
+                            disabled={!userAction.trim() || loading || !!judgeResult}
+                        >
+                            {loading ? '審議中...' : '判定を受ける'}
+                        </button>
+                    </div>
                 </div>
             )}
 

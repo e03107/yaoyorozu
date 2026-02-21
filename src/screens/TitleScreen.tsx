@@ -23,12 +23,13 @@ export default function TitleScreen() {
             const resp = await fetch('/api/session/start', { // Changed to relative path
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ placeName: session.placeName, localInfo: session.localInfo }),
+                body: JSON.stringify({ place_name: session.placeName, local_info: session.localInfo }),
             });
 
             const data = await resp.json();
-            if (data.sessionId) {
-                setSessionId(data.sessionId);
+            const sessionId = data.session_id || data.sessionId;
+            if (sessionId) {
+                setSessionId(sessionId);
                 navigate('/generate');
             } else {
                 alert('セッションの開始に失敗しました。');

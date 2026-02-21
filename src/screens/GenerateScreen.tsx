@@ -1,45 +1,44 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSession } from '../context/SessionContext';
 import QuizPanel from '../components/QuizPanel';
-import { MOCK_CHARACTER, MOCK_LOCAL_TRAITS } from '../data/mockCharacter';
 import './GenerateScreen.css';
-
-const MOCK_DURATION_MS = 4000;
 
 export default function GenerateScreen() {
     const navigate = useNavigate();
-    const { sessionId, setCharacter, setLocalTraits } = useSession();
+    const { sessionId } = useSession();
     const [progress, setProgress] = useState(0);
     const [done, setDone] = useState(false);
-    const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         if (!sessionId || done) return;
 
         const poll = setInterval(async () => {
             try {
-                const resp = await fetch(`/api/session/status/${sessionId}`);
+                const resp = await fetch(`/api/session/${sessionId}/status`);
                 const data = await resp.json();
 
                 if (data.progress !== undefined) {
                     setProgress(data.progress);
                 }
+                if (data.status === 'error') {
+                    setError(data.error || '生成に失敗しました');
+                    clearInterval(poll);
+                }
 
-                if (data.status === 'ready') {
-                    // Simulate data ready (replace with actual data from API if available)
-                    setCharacter(MOCK_CHARACTER);
-                    setLocalTraits(MOCK_LOCAL_TRAITS);
+                if (data.status === 'done') {
                     setDone(true);
                     clearInterval(poll);
                 }
             } catch (err) {
                 console.error('Polling error:', err);
+                setError('ステータス取得に失敗しました');
             }
         }, 1000);
 
         return () => clearInterval(poll);
-    }, [sessionId, done, setCharacter, setLocalTraits]); // Added setCharacter, setLocalTraits to dependencies
+    }, [sessionId, done]);
 
     const handleSummon = () => navigate('/summon');
 
@@ -51,6 +50,7 @@ export default function GenerateScreen() {
                     <div className="progress-bar" style={{ width: `${progress}%` }} />
                 </div>
                 <p className="progress-label">{done ? '召喚完了！' : `生成中… ${progress}%`}</p>
+                {error && <p className="progress-label" style={{ color: '#f87171' }}>{error}</p>}
             </div>
 
             <QuizPanel />
@@ -59,7 +59,7 @@ export default function GenerateScreen() {
                 <button
                     id="summon-btn"
                     className="btn-primary btn-summon"
-                    disabled={!done}
+                    disabled={!done || !!error}
                     onClick={handleSummon}
                 >
                     {done ? '✨ 召喚する' : '待機中…'}

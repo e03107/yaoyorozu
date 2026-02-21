@@ -31,7 +31,9 @@ export interface JudgeResult {
 export interface RoundResult {
   roundNumber: number;
   eventId: string;
+  eventTitle?: string;
   eventText: string;
+  eventImageUrl?: string;
   userAnswer: string;
   judgeResult: JudgeResult;
 }
