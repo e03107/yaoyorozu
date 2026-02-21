@@ -81,7 +81,7 @@ export default function ResultScreen() {
                     return (
                         <div key={i} className="round-result-row">
                             <span className="round-result-num">Round {i + 1}</span>
-                            <span className="round-result-event">{r.eventId.replace(/_/g, '–')}</span>
+                            <span className="round-result-event">{r.eventTitle || r.eventId.replace(/_/g, '–')}</span>
                             <span className="round-result-verdict" style={{ color }}>
                                 {icon} {label}
                             </span>

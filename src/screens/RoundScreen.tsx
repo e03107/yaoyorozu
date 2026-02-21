@@ -98,6 +98,7 @@ export default function RoundScreen({ roundNumber }: Props) {
                 setRoundResult(roundNumber, {
                     roundNumber,
                     eventId: event.id,
+                    eventTitle: event.title,
                     eventText: event.text,
                     eventImageUrl: event.imageUrl,
                     userAnswer: userAction,
