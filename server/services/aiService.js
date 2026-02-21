@@ -12,17 +12,23 @@ dotenv.config({ path: path.join(__dirname, '../.env') });
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const REFERER = process.env.API_REFERER || 'http://localhost:5173/';
 const GENERATED_DIR = path.join(__dirname, '../generated');
+const TEXT_MODEL = process.env.GEMINI_TEXT_MODEL || 'gemini-flash-latest';
+const IMAGE_MODEL = process.env.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image';
 
-async function persistImageFromUrl(imageUrl) {
+async function persistImageBytes(imageBytes, ext = 'png') {
     await fs.mkdir(GENERATED_DIR, { recursive: true });
-    const resp = await axios.get(imageUrl, { responseType: 'arraybuffer', timeout: 15000 });
-    const fileName = `${randomUUID()}.jpg`;
+    const fileName = `${randomUUID()}.${ext}`;
     const filePath = path.join(GENERATED_DIR, fileName);
-    await fs.writeFile(filePath, Buffer.from(resp.data));
+    await fs.writeFile(filePath, imageBytes);
     return `/generated/${fileName}`;
 }
 
-function buildSeed(characterData) {
+async function persistImageFromUrl(imageUrl) {
+    const resp = await axios.get(imageUrl, { responseType: 'arraybuffer', timeout: 15000 });
+    return persistImageBytes(Buffer.from(resp.data), 'jpg');
+}
+
+function buildFallbackSeed(characterData) {
     const src = [
         characterData?.name || '',
         ...(characterData?.tags || []),
@@ -63,7 +69,7 @@ function buildFallbackJudgeResult(userAction) {
  * Generate Character and Local Traits using Gemini 1.5 Flash via REST API
  */
 export async function generateCharacter(placeDetails, userLocalInfo) {
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent';
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${TEXT_MODEL}:generateContent`;
     if (!GEMINI_API_KEY) {
         console.warn('GEMINI_API_KEY is missing, using fallback character generation');
         return buildFallbackCharacter(placeDetails);
@@ -129,12 +135,52 @@ export async function generateCharacter(placeDetails, userLocalInfo) {
  */
 export async function generateCharacterImage(characterData) {
     try {
-        const seed = buildSeed(characterData);
-        const sourceUrl = `https://picsum.photos/seed/${seed}/1024/1024`;
-        return await persistImageFromUrl(sourceUrl);
+        if (!GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is missing');
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${IMAGE_MODEL}:generateContent`;
+        const prompt = `
+        Create one high-quality character portrait illustration.
+        Style: anime fantasy, clean background, no text, no watermark.
+        Character name: ${characterData?.name || 'Unnamed spirit'}
+        Character tags: ${(characterData?.tags || []).join(', ')}
+        Persona: ${characterData?.persona || ''}
+        Strengths: ${(characterData?.strengths || []).join(', ')}
+        Lore hint: ${characterData?.lore || ''}
+      `;
+
+        const body = {
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+                responseModalities: ['TEXT', 'IMAGE']
+            }
+        };
+
+        const resp = await axios.post(url, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Goog-Api-Key': GEMINI_API_KEY,
+                'Referer': REFERER
+            },
+            timeout: 45000
+        });
+
+        const imagePart = resp.data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+        if (!imagePart) throw new Error('No inline image found in response');
+
+        const mime = imagePart.inlineData.mimeType || 'image/png';
+        const ext = mime.includes('jpeg') || mime.includes('jpg') ? 'jpg' : 'png';
+        const imageBytes = Buffer.from(imagePart.inlineData.data, 'base64');
+        return await persistImageBytes(imageBytes, ext);
     } catch (error) {
-        console.warn('Image generation fallback failed, returning remote fallback URL...', error.message);
-        return 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop';
+        console.warn('Image generation failed, using fallback image...', error.message);
+        try {
+            const seed = buildFallbackSeed(characterData);
+            const sourceUrl = `https://picsum.photos/seed/${seed}/1024/1024`;
+            return await persistImageFromUrl(sourceUrl);
+        } catch (fallbackError) {
+            console.warn('Fallback image fetch failed, returning remote fallback URL...', fallbackError.message);
+            return 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop';
+        }
     }
 }
 
@@ -142,7 +188,7 @@ export async function generateCharacterImage(characterData) {
  * Judge Action with 3 AI Personas
  */
 export async function judgeAction(character, event, userAction) {
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent';
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${TEXT_MODEL}:generateContent`;
     if (!GEMINI_API_KEY) {
         console.warn('GEMINI_API_KEY is missing, using fallback judge');
         return buildFallbackJudgeResult(userAction);

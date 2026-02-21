@@ -24,9 +24,27 @@
 .result-char-name {
     font-family: 'Noto Serif JP', serif;
     color: var(--text-muted);
-    margin-top: 0.4rem;
+    margin-top: 0.5rem;
     font-size: 0.9rem;
     letter-spacing: 0.1em;
+}
+
+.result-character-image {
+    width: min(240px, 62vw);
+    aspect-ratio: 1 / 1;
+    margin: 0.8rem auto 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-glow);
+    background: rgba(10, 12, 20, 0.7);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.result-character-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 .result-summary {

@@ -31,6 +31,11 @@ export default function ResultScreen() {
         <div className="result-screen">
             <div className="result-header">
                 <h2>探索終了</h2>
+                {session.character?.imageUrl && (
+                    <div className="result-character-image">
+                        <img src={session.character.imageUrl} alt={session.character.name} />
+                    </div>
+                )}
                 {session.character && (
                     <p className="result-char-name">― {session.character.name} の旅 ―</p>
                 )}
